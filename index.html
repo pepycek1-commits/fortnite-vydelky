@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fortnite výdělky</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Výdělky">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="telefon.css">
+</head>
+<body>
+<main>
+  <header><h1>Fortnite výdělky</h1><span class="status" id="status" role="status">Načítám…</span><button id="sync" aria-label="Aktualizovat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4h-4"/></svg></button></header>
+  <div id="alerts"></div>
+
+  <div class="tab" id="t-prehled">
+    <div class="top"><section class="card hero" id="hero"></section><div class="tiles" id="tiles"></div></div>
+    <section class="card">
+      <div class="head"><h2>Výdělek po dnech</h2>
+        <div class="right">
+          <div class="seg" id="unit"><button data-v="kc">Kč</button><button data-v="min">Odehraný čas</button></div>
+          <div class="seg" id="range"><button data-v="14">14 dní</button><button data-v="30">30 dní</button><button data-v="0">Vše</button></div>
+          <div class="seg" id="view"><button data-v="chart">Graf</button><button data-v="table">Tabulka</button></div>
+        </div></div>
+      <div class="legend" id="legend"></div>
+      <div id="days"></div>
+      <p class="small muted" id="daysnote" style="margin-top:12px"></p>
+    </section>
+    <div class="two">
+      <section class="card"><div class="head"><h2>Dnešek proti včerejšku</h2></div>
+        <div class="legend"><span><i class="key line" style="background:var(--s1)"></i>Dnes</span><span><i class="key line" style="background:var(--s0)"></i>Včera</span></div>
+        <div id="race"></div></section>
+      <section class="card"><div class="head"><h2>Hráči za posledních 24 hodin</h2></div>
+        <div class="legend" id="livelegend"></div><div id="live"></div></section>
+    </div>
+    <section class="card"><div class="head"><h2>Čeho si všimnout</h2></div><ul class="notes" id="notes"></ul></section>
+  </div>
+
+  <div class="tab" id="t-vydelky" hidden>
+    <section class="card">
+      <div class="head"><h2>Cíl na tento měsíc</h2>
+        <form class="right" id="goalform"><input class="amt" name="goal" inputmode="decimal" placeholder="třeba 2 mil." aria-label="Cíl v Kč"><button>Uložit cíl</button></form></div>
+      <div id="goal"></div>
+    </section>
+    <div class="wide">
+      <section class="card"><div class="head"><h2 id="monthname"></h2><div class="right"><button id="mprev" aria-label="Předchozí měsíc">←</button><button id="mnext" aria-label="Další měsíc">→</button></div></div>
+        <div class="cal" id="calendar"></div><p class="small muted" id="calnote" style="margin-top:12px"></p></section>
+      <section class="card"><div class="head"><h2>Co měsíc vydělalo</h2></div><div class="hb" id="split"></div></section>
+    </div>
+    <div class="wide">
+      <section class="card"><div class="head"><h2>Měsíce</h2><div class="right"><a class="btn" href="/api/export.csv" download>Stáhnout do Excelu</a></div></div><div class="scroll" id="monthtable"></div></section>
+      <section class="card"><div class="head"><h2>Nejlepší dny</h2></div><div class="hb" id="topdays"></div></section>
+    </div>
+  </div>
+
+  <div class="tab" id="t-statistiky" hidden>
+    <div class="fields"><label class="f">Mapa<select class="mapsel" aria-label="Mapa"></select></label></div>
+    <div class="wide">
+      <section class="card"><div class="head"><h2>Všechna čísla</h2></div><div class="scroll" id="stattable"></div></section>
+      <div class="stack">
+        <section class="card"><div class="head"><h2 id="statname"></h2><div class="right"><div class="seg" id="srange"><button data-v="14">14 dní</button><button data-v="30">30 dní</button><button data-v="0">Vše</button></div></div></div>
+          <div id="statchart"></div><p class="small muted" id="statnote" style="margin-top:12px"></p></section>
+        <section class="card"><div class="head"><h2>Kdy hrají</h2></div><div id="heat"></div>
+          <div class="scale">Málo hráčů<i></i>Hodně hráčů</div></section>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab" id="t-mapy" hidden>
+    <section class="card">
+      <div class="head"><h2>Moje mapy</h2></div>
+      <div class="scroll" id="maps"></div>
+      <p class="small muted" id="ratenote" style="margin-top:12px"></p>
+      <form class="add" id="add"><input name="code" placeholder="Kód mapy nebo odkaz z fortnite.gg" aria-label="Kód mapy" required>
+        <label class="muted">Tvůj podíl <input name="share" class="pct" inputmode="decimal" value="100" aria-label="Podíl v procentech"> %</label><button>Přidat mapu</button></form>
+    </section>
+    <section class="card">
+      <div class="head"><h2>Změny a updaty</h2></div>
+      <p class="small muted" style="margin-bottom:16px">Zapiš si update, nový obrázek nebo název. Aplikace porovná odehraný čas před změnou a po ní, nejvýš 7 dní na každou stranu.</p>
+      <form class="fields" id="evform">
+        <label class="f">Den<input type="date" name="day" required></label>
+        <label class="f">Mapa<select name="code" id="evmap"></select></label>
+        <label class="f" style="flex:1;min-width:200px">Co se změnilo<input name="text" maxlength="200" placeholder="třeba nový thumbnail" required></label>
+        <button>Zapsat</button></form>
+      <div class="scroll" id="events" style="margin-top:16px"></div>
+    </section>
+  </div>
+
+  <div class="tab" id="t-konkurence" hidden>
+    <section class="card">
+      <div class="head"><h2>Cizí mapy</h2></div>
+      <div class="scroll" id="rivals"></div>
+      <form class="add" id="addrival"><input name="code" placeholder="Kód cizí mapy nebo odkaz z fortnite.gg" aria-label="Kód cizí mapy" required><button>Hlídat mapu</button></form>
+    </section>
+    <section class="card" id="rivalcard">
+      <div class="head"><h2>Porovnání po dnech</h2><div class="right"><select class="mapsel" aria-label="Moje mapa"></select><div class="seg" id="rmetric"><button data-v="avg">Průměr hráčů</button><button data-v="players">Unikátní hráči</button><button data-v="avg_min">Minut na hráče</button><button data-v="d1">Návrat 2. den</button></div></div></div>
+      <div class="legend" id="rlegend"></div><div id="rchart"></div>
+    </section>
+  </div>
+
+  <div class="tab" id="t-kalkulacka" hidden>
+    <section class="card" id="calc">
+      <div class="head"><h2>Kolik by mapa vydělala</h2></div>
+      <div class="fields">
+        <label class="f">Počet hráčů<input class="amt" id="cplayers" inputmode="decimal" value="1 000"></label>
+        <div class="seg" id="ckind"><button type="button" data-v="avg">Průměr za den</button><button type="button" data-v="peak">Denní špička</button></div>
+        <label class="f">Podíl v %<input class="pct" id="cshare" inputmode="decimal" value="100"></label>
+        <label class="f">Sazba<select id="crate"></select></label>
+      </div>
+      <div id="cout"></div>
+    </section>
+    <div class="two">
+      <section class="card"><div class="head"><h2>Kolik hráčů potřebuju</h2></div>
+        <div class="fields"><label class="f">Chci vydělat za měsíc<input class="amt" id="ctarget" inputmode="decimal" value="1 mil."></label></div><div id="cneed"></div></section>
+      <section class="card"><div class="head"><h2>Stejná mapa při jiném podílu</h2></div><div class="scroll" id="cshares"></div></section>
+    </div>
+  </div>
+
+  <div class="tab" id="t-skutecnost" hidden>
+    <div class="fields"><label class="f">Mapa<select class="mapsel" aria-label="Mapa"></select></label></div>
+    <section class="card"><div class="head"><h2>Odhad proti skutečnosti</h2></div><div class="legend" id="acclegend"></div><div id="acc"></div><p class="small muted" id="accnote" style="margin-top:12px"></p></section>
+    <div class="two">
+      <section class="card"><div class="head"><h2>Zadat po dnech</h2><div class="right"><button id="older" aria-label="Starší dny">←</button><button id="newer" aria-label="Novější dny">→</button></div></div>
+        <div class="scroll" id="cal"></div></section>
+      <section class="card"><div class="head"><h2>Vložit víc dní najednou</h2></div>
+        <p class="small muted" style="margin-bottom:12px">Každý den na nový řádek: datum a tvoje částka. Funguje i vložení dvou sloupců z Excelu.</p>
+        <textarea id="bulk" rows="9" placeholder="15.12. 29 900&#10;16.12. 27,1K&#10;17.12. 18 800 Kč" aria-label="Dny a částky"></textarea>
+        <p class="small muted" id="bulkinfo" style="margin:8px 0 12px" role="status"></p><button id="bulksave" disabled>Uložit</button></section>
+    </div>
+  </div>
+
+
+  <div class="tab" id="t-vice" hidden>
+    <section class="card menu">
+      <a href="#konkurence"><span>Konkurence<span class="muted small">Cizí mapy vedle tvojí</span></span></a>
+      <a href="#kalkulacka"><span>Kalkulačka<span class="muted small">Kolik by mapa vydělala</span></span></a>
+      <a href="#skutecnost"><span>Skutečnost<span class="muted small">Zadat, kolik ti opravdu přišlo</span></span></a>
+    </section>
+    <section class="card"><h2>Data v telefonu</h2>
+      <p class="small muted" id="datainfo" style="margin-top:8px"></p>
+      <div class="akce"><button class="nacist">Načíst soubor z počítače</button><button id="zaloha">Uložit zálohu</button></div>
+      <p class="small muted" style="margin-top:12px">Načtení nic v telefonu nesmaže. Podíly a částky, které jsou v souboru, mají přednost.</p></section>
+    <section class="card instalace"><h2>Dát na plochu</h2>
+      <div class="akce"><button class="nainstalovat hlavni" hidden>Nainstalovat aplikaci</button></div><ol class="kroky postup small"></ol></section>
+  </div>
+  <div id="vitej">
+    <section class="card instalace"><h2>Nejdřív si dej aplikaci na plochu</h2>
+      <div class="akce"><button class="nainstalovat hlavni" hidden>Nainstalovat aplikaci</button></div><ol class="kroky postup"></ol></section>
+    <section class="card"><h2>Načti svoje data</h2>
+      <p class="muted" style="margin-top:8px">V aplikaci na počítači otevři záložku Telefon a stáhni soubor. Pošli si ho do telefonu a tady ho vyber.</p>
+      <div class="akce"><button class="nacist hlavni">Vybrat soubor z počítače</button><button id="rucne">Začít bez souboru</button></div></section>
+  </div>
+  <input type="file" id="soubor" hidden aria-label="Soubor z počítače">
+</main>
+<nav id="tabs" aria-label="Záložky"><a href="#prehled"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Přehled</a><a href="#vydelky"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Výdělky</a><a href="#statistiky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Statistiky</a><a href="#mapy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>Mapy</a><a href="#vice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/></svg>Více</a></nav>
+<div id="tip"></div>
+<script src="jadro.js"></script>
+<script src="app.js"></script>
+<script src="zalozky.js"></script>
+<script src="telefon.js"></script>
+</body>
+</html>

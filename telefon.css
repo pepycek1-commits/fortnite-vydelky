@@ -1,0 +1,46 @@
+/* Jen telefonní verze, načítá se po style.css. */
+:root{--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;font-family:system-ui,"Segoe UI",sans-serif}
+main{padding:0 12px calc(84px + var(--sab));gap:12px;max-width:640px}.tab,.stack,.two,.wide,.top,.tiles{gap:12px}
+header{position:sticky;top:0;z-index:5;background:var(--page);margin:0 -12px;padding:calc(10px + var(--sat)) 16px 10px;flex-wrap:nowrap}
+header h1{white-space:nowrap}header .status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+#sync{width:44px;height:44px;margin:-4px -8px -4px 0;padding:0;border:0;background:none;display:grid;place-items:center;flex:none}
+#sync svg{width:22px;height:22px;overflow:visible}#sync:disabled svg{animation:toc 1s linear infinite}@keyframes toc{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#sync:disabled svg{animation:none}}
+#tabs{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border:0;border-top:1px solid var(--grid);padding:0 4px var(--sab);gap:0;overflow:visible}
+#tabs a{display:grid;justify-items:center;align-content:center;gap:3px;height:60px;padding:0;font-size:12px;border:0;color:var(--ink2)}#tabs a[aria-current]{color:var(--ink)}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#tabs a[aria-current] svg{stroke:var(--s1)}
+.card{padding:16px}.hero .num{font-size:46px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:14px}.tile .num{font-size:21px;white-space:nowrap}.tile .num small{font-size:13px;font-weight:400;color:var(--ink2)}.tile .small{line-height:1.35;margin-top:2px}
+button,select,input,textarea,a.btn,label.f input,label.f select{font-size:16px}button,a.btn,select,input{min-height:44px}.seg button{min-height:40px;font-size:14px;padding:5px 12px}
+.icon,.link{min-height:0}.link{font-size:15px}td .name .out{padding:10px;margin:-10px 0 -10px 2px}
+.head .right{margin-left:0}.head h2+.right:has(button:not([data-v])),#t-vydelky .head .right{margin-left:auto}#mprev,#mnext,#older,#newer{width:44px;padding:0}
+.head .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap}
+select{max-width:100%}.fields{gap:12px}.fields label.f:has(.mapsel){flex:1}.fields .mapsel{width:100%}
+#days,#race,#live,#statchart,#heat,#acc,#rchart,#calendar{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#tip{max-width:calc(100vw - 16px)}.toast{bottom:calc(76px + var(--sab));width:max-content;max-width:calc(100vw - 32px)}
+th,td{padding-inline:6px}table{font-size:14px}.out3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.out3 .num{font-size:19px}
+#stattable th:nth-child(5),#stattable tr:not(.grp) td:nth-child(5){display:none}#stattable tr.grp td{padding-top:18px}#stattable td{padding-block:12px}#stattable .link{white-space:normal}#stattable td:first-child{white-space:normal}
+#monthtable th:nth-child(3),#monthtable td:nth-child(3){display:none}
+.cal .d{min-height:46px;padding:4px 5px}.cal .d b{font-size:13px}
+/* široké tabulky jako karty, popisky doplňuje telefon.js */
+.karty thead{display:none}.karty tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;position:relative;padding:16px 0;border-bottom:1px solid var(--grid)}.karty tr:first-child{padding-top:0}.karty tr:last-child{border:0}
+.karty td{display:block;border:0;padding:0;text-align:left;white-space:normal;font-size:15px}.karty td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:13px;color:var(--ink2)}
+.karty td:first-child{grid-column:1/-1;padding-right:48px}.karty td:first-child::before{display:none!important}.karty td .name{max-width:none;font-weight:600}
+.karty td:last-child{position:absolute;right:-8px;top:8px}.karty tr:first-child td:last-child{top:-8px}.karty .icon{width:44px;height:44px;font-size:16px}
+#events .karty td:nth-child(2){grid-column:1/-1;font-size:16px}
+form.add input[name=code]{min-width:100%}form.add{gap:12px}form.add button{margin-left:auto}#addrival button{margin-left:0;width:100%}#evform label,#evform button{flex:1 1 100%!important}
+#goalform{flex:1;justify-content:flex-end}#goalform .amt{width:110px}
+.menu{display:grid;padding:4px 16px}.menu a{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--grid)}.menu a:last-child{border:0}.menu span{display:grid}.menu a::after{content:"›";margin-left:auto;color:var(--ink2);font-size:22px;line-height:1}
+.akce{display:grid;gap:10px;margin-top:14px}.akce button,.hlavni{width:100%}.hlavni{background:#1f66b8;border-color:#1f66b8;font-weight:600}.hlavni:hover:not(:disabled){background:#2370cd}
+ol.kroky{margin:12px 0 0;padding-left:22px;display:grid;gap:8px}
+#vitej{display:none;gap:12px}.prazdno #vitej{display:grid}.prazdno .tab,.prazdno #tabs,.prazdno #sync,.prazdno #status,.prazdno #alerts{display:none!important}#vitej .card{padding:20px}#vitej h2{font-size:20px}
+@media(max-width:350px){.tile .num{font-size:18px}.hero .num{font-size:40px}}
+label.f,.fields>*,.head .right,.head .right>*{max-width:100%;min-width:0}label.f input[type=date]{width:100%}.head .mapsel{width:100%}#rivalcard .right{width:100%}
+.scroll:has(.karty){overflow:visible}#maps,#rivals,#events{margin-top:4px}
+.out3{grid-template-columns:minmax(0,1fr)!important;gap:0;margin-top:14px}.out3>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--grid)}.out3>div:last-child{border:0}.out3 .num{white-space:nowrap}
+#t-vydelky .head:has(#goalform) h2{flex-basis:100%}#goalform{flex:1 1 100%;margin:0!important;flex-wrap:nowrap}#goalform .amt{flex:1;width:auto;min-width:0;text-align:left}#goalform button{flex:none}
+#monthtable td{white-space:normal}#monthtable td:nth-child(4) .muted{display:block}#monthtable .link{white-space:nowrap}
+#t-statistiky .stack{order:-1}
+label.f{grid-template-columns:minmax(0,1fr)}label.f select{width:100%}.fields label.f:has(#crate){flex:1 1 100%}
+#monthtable td:nth-child(4){white-space:nowrap}#monthtable td:nth-child(2) .muted{display:inline-block;max-width:120px}
