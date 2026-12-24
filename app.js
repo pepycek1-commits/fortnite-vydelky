@@ -196,7 +196,7 @@ function render(){
   $$('.seg').forEach(g=>g.id in ui&&g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ui[g.id])));
   $$('.mapsel').forEach(s=>{if(s===document.activeElement)return;s.innerHTML=S.maps.map(m=>`<option value="${m.code}">${esc(m.title)}</option>`).join('');s.value=curMap()?.code||''});
   TABS[t]();
-  document.title=kc(S.kpi.today_proj)+' dnes · Fortnite výdělky'}
+  document.title=kc(S.kpi.today_proj)+' dnes · Pepy Stats'}
 
 $$('.seg').forEach(g=>g.addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null){ui[g.id]=v;saveUi();render()}}));
 $$('.mapsel').forEach(s=>s.addEventListener('change',e=>{ui.map=e.target.value;saveUi();s.blur();dispatchEvent(new Event('mapchange'));render()}));

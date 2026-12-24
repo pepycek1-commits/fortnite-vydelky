@@ -77,7 +77,7 @@ function toFile(db){
 /* Sloučí soubor s tím, co v telefonu už je. Přednost má soubor, ale nic, co je jen v telefonu, se nesmaže. */
 function mergeFile(db,f){
   const code=c=>/^\d{4}-\d{4}-\d{4}$/.test(c),day=d=>/^\d{4}-\d\d-\d\d$/.test(d),num=v=>v===null||Number.isFinite(v),arr=x=>Array.isArray(x)?x:null;
-  if(f?.app!=='fn-vydelky'||f.v!==1||!['maps','daily','hourly','live','actual','events'].every(k=>arr(f[k])))throw new Bad('Tohle není soubor z aplikace Fortnite výdělky.');
+  if(f?.app!=='fn-vydelky'||f.v!==1||!['maps','daily','hourly','live','actual','events'].every(k=>arr(f[k])))throw new Bad('Tohle není soubor z aplikace Pepy Stats.');
   const ok=f.maps.every(m=>code(m?.code)&&Number.isFinite(m.share)&&m.share>=0&&m.share<=100&&Number.isInteger(m.slot)&&m.slot>=0&&m.slot<9)&&f.daily.every(r=>arr(r)&&code(r[0])&&day(r[1])&&r.slice(2,11).every(num))&&
     [f.hourly,f.live].every(t=>t.every(r=>arr(r)&&code(r[0])&&Number.isInteger(r[1])&&num(r[2])))&&f.actual.every(r=>arr(r)&&code(r[0])&&day(r[1])&&Number.isFinite(r[2]))&&f.events.every(r=>arr(r)&&day(r[0])&&(r[1]===null||code(r[1])));
   if(!ok)throw new Bad('Soubor je poškozený. Stáhni ho z počítače znovu.');
